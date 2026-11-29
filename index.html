@@ -1,0 +1,1525 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Celin Photobooth 🎀</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --bg: #0b0b0d;
+  --panel: #151518;
+  --panel2: #202024;
+  --line: #303036;
+  --white: #f7f5f5;
+  --muted: #99959e;
+  --accent: #d7a9bd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 50% -10%, #29212b, transparent 40%),
+    var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+header {
+  padding: 18px 6%;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.header-label {
+  color: #aaa;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+main {
+  width: 92%;
+  max-width: 1150px;
+  margin: auto;
+  padding: 35px 0 60px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 5vw, 52px);
+  margin: 0 0 9px;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 20px;
+  align-items: start;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 17px;
+  min-width: 0;
+}
+
+.card-title {
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  margin: 0 0 16px;
+}
+
+.camera-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 13px;
+}
+
+.camera-top strong {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.live {
+  color: #888;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.live::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #666;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+
+.live.on::before {
+  background: #79d89b;
+  box-shadow: 0 0 8px #79d89b;
+}
+
+.camera-box {
+  aspect-ratio: 4/3;
+  background: #080808;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  filter: none;
+}
+
+.camera-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+  gap: 9px;
+  text-align: center;
+}
+
+.camera-placeholder span {
+  font-size: 43px;
+}
+
+.camera-placeholder p {
+  font-size: 12px;
+}
+
+.overlay-count {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  background: #0007;
+  font-family: 'Playfair Display', serif;
+  font-size: 100px;
+  z-index: 4;
+}
+
+.overlay-count.show {
+  display: flex;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.flash.active {
+  animation: flashEffect .35s ease;
+}
+
+@keyframes flashEffect {
+  0% { opacity: .95; }
+  100% { opacity: 0; }
+}
+
+.camera-controls {
+  display: flex;
+  gap: 9px;
+  margin-top: 13px;
+}
+
+.btn {
+  background: #25252a;
+  color: white;
+  border: 1px solid #414149;
+  border-radius: 9px;
+  padding: 12px 15px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.btn-primary {
+  background: #f5f0f3;
+  color: #171419;
+  border-color: #f5f0f3;
+}
+
+.camera-controls .btn-primary {
+  flex: 1;
+}
+
+.capture {
+  width: 100%;
+  margin-top: 10px;
+  padding: 15px;
+  background: var(--accent);
+  color: #171117;
+  border: none;
+  font-weight: 900;
+  letter-spacing: 1px;
+  border-radius: 10px;
+}
+
+.status {
+  color: #aaa;
+  font-size: 11px;
+  margin-top: 12px;
+  min-height: 17px;
+  line-height: 1.5;
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.setting label {
+  display: block;
+  color: #aaa;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 9px;
+}
+
+select, input {
+  width: 100%;
+  padding: 11px;
+  background: #202025;
+  border: 1px solid #3b3b43;
+  color: white;
+  border-radius: 8px;
+  outline: none;
+  font-size: 12px;
+}
+
+input::placeholder {
+  color: #777;
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.theme-option {
+  text-align: left;
+  padding: 10px;
+  min-height: 65px;
+  background: #202025;
+  color: white;
+  border: 1px solid #38383f;
+  border-radius: 9px;
+  font-size: 11px;
+}
+
+.theme-option.selected {
+  border: 1px solid var(--accent);
+  background: #30252e;
+}
+
+.theme-option strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+
+.theme-option small {
+  color: #aaa;
+  font-size: 9px;
+}
+
+.random-btn {
+  width: 100%;
+  margin-top: 9px;
+  background: #29242b;
+  color: #e4c6d6;
+  border: 1px solid #594354;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.sticker-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.sticker-option {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  border: 1px solid #38383f;
+  background: #202025;
+  color: white;
+  font-size: 19px;
+}
+
+.sticker-option.selected {
+  background: #f5f0f3;
+  color: #171419;
+  border-color: white;
+}
+
+.small-note {
+  color: #777;
+  font-size: 10px;
+  line-height: 1.6;
+  margin: 8px 0 0;
+}
+
+.preview-card {
+  margin-top: 22px;
+}
+
+.preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.preview-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  margin: 0;
+}
+
+.preview-heading span {
+  color: #888;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.preview-area {
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #101013;
+  border: 1px dashed #38383f;
+  border-radius: 12px;
+  padding: 22px 10px;
+  overflow: hidden;
+}
+
+.strip {
+  width: 240px;
+  padding: 13px 13px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: var(--strip-text);
+  background: var(--strip-bg);
+  border: 1px solid var(--strip-border);
+  box-shadow: 0 15px 45px #0008;
+  position: relative;
+}
+
+.strip-header {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 3px 0 5px;
+}
+
+.strip-subtitle {
+  font-size: 9px;
+  text-align: center;
+  letter-spacing: 2px;
+  opacity: .8;
+  margin-top: -7px;
+  margin-bottom: 3px;
+}
+
+.photo-frame {
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  position: relative;
+  background: var(--photo-placeholder);
+  border: var(--photo-border);
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.photo-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: var(--strip-text);
+  opacity: .65;
+  font-size: 11px;
+  text-align: center;
+}
+
+.photo-placeholder b {
+  font-size: 25px;
+}
+
+.photo-sticker {
+  position: absolute;
+  right: 7px;
+  bottom: 5px;
+  font-size: 25px;
+  text-shadow: 0 1px 5px #0008;
+}
+
+.strip-footer {
+  text-align: center;
+  padding-top: 5px;
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  overflow-wrap: anywhere;
+}
+
+.strip-date {
+  font-size: 8px;
+  letter-spacing: 1px;
+  text-align: center;
+  opacity: .7;
+}
+
+.result-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.result-buttons .btn-primary {
+  min-width: 180px;
+}
+
+footer {
+  text-align: center;
+  color: #666;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 25px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media(max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .settings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .settings .theme-setting {
+    grid-column: 1 / -1;
+  }
+}
+
+@media(max-width: 520px) {
+  header {
+    padding: 16px 4%;
+  }
+
+  .header-label {
+    font-size: 8px;
+  }
+
+  main {
+    width: 94%;
+  }
+
+  .settings {
+    display: flex;
+  }
+
+  .preview-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CELIN<span>.</span></div>
+  <div class="header-label">✦ YOUR LITTLE PHOTO STUDIO ✦</div>
+</header>
+
+<main>
+
+<section class="hero">
+  <h1>Celin Photobooth</h1>
+  <p>Take a picture, keep a little memory. ♡</p>
+</section>
+
+<section class="layout">
+
+  <!-- CAMERA -->
+  <div class="card">
+
+    <div class="camera-top">
+      <strong>📷 CAMERA STUDIO</strong>
+      <span class="live" id="liveLabel">OFFLINE</span>
+    </div>
+
+    <div class="camera-box">
+
+      <video id="video" autoplay muted playsinline></video>
+
+      <div class="camera-placeholder" id="placeholder">
+        <span>✦</span>
+        <p>Your camera preview will appear here</p>
+      </div>
+
+      <div class="overlay-count" id="countdown">3</div>
+      <div class="flash" id="flash"></div>
+
+    </div>
+
+    <div class="camera-controls">
+      <button class="btn btn-primary" id="startBtn">
+        START CAMERA
+      </button>
+
+      <button class="btn" id="stopBtn">
+        STOP
+      </button>
+    </div>
+
+    <button class="capture" id="captureBtn" disabled>
+      ✦ TAKE MY PHOTOS ✦
+    </button>
+
+    <div class="status" id="status">
+      Camera is waiting for you...
+    </div>
+
+  </div>
+
+  <!-- SETTINGS -->
+  <aside class="card settings">
+
+    <div class="setting theme-setting">
+      <label>✦ CHOOSE YOUR PHOTO STRIP</label>
+      <div class="theme-grid" id="themeGrid"></div>
+
+      <button class="random-btn" id="randomBtn">
+        ✧ RANDOM THEME FOR ME ✧
+      </button>
+    </div>
+
+    <div class="setting">
+      <label>NUMBER OF PHOTOS</label>
+      <select id="photoCount">
+        <option value="2">2 Photos</option>
+        <option value="3" selected>3 Photos</option>
+        <option value="4">4 Photos</option>
+        <option value="6">6 Photos</option>
+      </select>
+    </div>
+
+    <div class="setting">
+      <label>PHOTO FILTER</label>
+      <select id="filterSelect">
+        <option value="original">Original</option>
+        <option value="vintage">Vintage Film</option>
+        <option value="bw">Black & White</option>
+        <option value="dream">Soft Dream</option>
+        <option value="warm">Warm Glow</option>
+        <option value="cool">Cool Tone</option>
+      </select>
+    </div>
+
+    <div class="setting">
+      <label>ADD STICKER</label>
+
+      <div class="sticker-grid">
+        <button class="sticker-option selected" data-sticker="">✦</button>
+        <button class="sticker-option" data-sticker="♡">♡</button>
+        <button class="sticker-option" data-sticker="🎀">🎀</button>
+        <button class="sticker-option" data-sticker="✿">✿</button>
+        <button class="sticker-option" data-sticker="★">★</button>
+        <button class="sticker-option" data-sticker="🦢">🦢</button>
+        <button class="sticker-option" data-sticker="☁">☁</button>
+        <button class="sticker-option" data-sticker="୨୧">୨୧</button>
+      </div>
+
+      <p class="small-note">
+        Choose a little decoration for your photos.
+      </p>
+    </div>
+
+    <div class="setting">
+      <label>YOUR CUSTOM TEXT</label>
+
+      <input
+        type="text"
+        id="customText"
+        placeholder="Write something lovely..."
+        maxlength="35"
+      >
+    </div>
+
+  </aside>
+
+</section>
+
+<!-- PHOTO PREVIEW -->
+<section class="card preview-card">
+
+  <div class="preview-heading">
+    <h2>Your Photo Strip ♡</h2>
+    <span>YOUR LITTLE MEMORIES</span>
+  </div>
+
+  <div class="preview-area">
+
+    <div class="strip" id="strip">
+
+      <div class="strip-header" id="stripHeader">
+        COQUETTE
+      </div>
+
+      <div class="strip-subtitle" id="stripSubtitle">
+        A LITTLE MOMENT
+      </div>
+
+      <div id="photoFrames"></div>
+
+      <div class="strip-footer" id="stripFooter">
+        made with love
+      </div>
+
+      <div class="strip-date" id="stripDate"></div>
+
+    </div>
+
+  </div>
+
+  <div class="result-buttons">
+
+    <button class="btn btn-primary" id="downloadBtn" disabled>
+      DOWNLOAD PHOTO STRIP ↓
+    </button>
+
+    <button class="btn" id="retakeBtn">
+      ↻ RETAKE
+    </button>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  MADE WITH ♡ BY CELIN
+</footer>
+
+<canvas id="captureCanvas" class="hidden"></canvas>
+<canvas id="downloadCanvas" class="hidden"></canvas>
+
+<script>
+/* =================================
+   CELIN PHOTOBOOTH - JAVASCRIPT
+================================= */
+
+const $ = id => document.getElementById(id);
+
+const video = $("video");
+const captureCanvas = $("captureCanvas");
+const captureCtx = captureCanvas.getContext("2d");
+
+const downloadCanvas = $("downloadCanvas");
+const downloadCtx = downloadCanvas.getContext("2d");
+
+const startBtn = $("startBtn");
+const stopBtn = $("stopBtn");
+const captureBtn = $("captureBtn");
+const downloadBtn = $("downloadBtn");
+const retakeBtn = $("retakeBtn");
+
+const placeholder = $("placeholder");
+const countdown = $("countdown");
+const flash = $("flash");
+const liveLabel = $("liveLabel");
+const statusText = $("status");
+
+const themeGrid = $("themeGrid");
+const photoCount = $("photoCount");
+const filterSelect = $("filterSelect");
+const customText = $("customText");
+
+const strip = $("strip");
+const stripHeader = $("stripHeader");
+const stripSubtitle = $("stripSubtitle");
+const photoFrames = $("photoFrames");
+const stripFooter = $("stripFooter");
+const stripDate = $("stripDate");
+
+let stream = null;
+let selectedTheme = "coquette";
+let selectedSticker = "";
+let selectedFilter = "original";
+let photos = [];
+let busy = false;
+
+const themes = {
+  coquette: {
+    name: "Coquette", emoji: "🎀",
+    bg: "#f8e5eb", text: "#873f5c",
+    border: "#dba6bb", photoBg: "#ead0dc",
+    subtitle: "PRETTY LITTLE MOMENTS",
+    footer: "love, Celin ♡"
+  },
+  minimalist: {
+    name: "Minimalist", emoji: "◼",
+    bg: "#f1f1ef", text: "#171717",
+    border: "#bdbdbd", photoBg: "#dedede",
+    subtitle: "SIMPLE MEMORIES",
+    footer: "CELIN STUDIO"
+  },
+  vintage: {
+    name: "Vintage", emoji: "📷",
+    bg: "#e9d9bb", text: "#674c32",
+    border: "#b69b70", photoBg: "#cbb895",
+    subtitle: "A MEMORY FROM YESTERDAY",
+    footer: "THE GOOD OLD DAYS"
+  },
+  lavender: {
+    name: "Lavender", emoji: "🪻",
+    bg: "#e9e0f7", text: "#624b88",
+    border: "#b9a1df", photoBg: "#d6c9ed",
+    subtitle: "DREAMY LITTLE DAYS",
+    footer: "lavender dreams ♡"
+  },
+  babyblue: {
+    name: "Baby Blue", emoji: "☁️",
+    bg: "#dcecf7", text: "#355d7c",
+    border: "#a2c9e3", photoBg: "#c6dfef",
+    subtitle: "UNDER THE BLUE SKY",
+    footer: "cloud nine ☁"
+  },
+  cherry: {
+    name: "Cherry Love", emoji: "🍒",
+    bg: "#f5d9dd", text: "#982d43",
+    border: "#d68a99", photoBg: "#edc3cb",
+    subtitle: "SWEET LIKE CHERRIES",
+    footer: "sweet memories 🍒"
+  },
+  y2k: {
+    name: "Y2K", emoji: "💿",
+    bg: "#eadff3", text: "#624c85",
+    border: "#b99bd7", photoBg: "#d4c3e6",
+    subtitle: "DIGITAL DIARY 2000",
+    footer: "XOXO · CELIN"
+  },
+  forest: {
+    name: "Forest", emoji: "🌿",
+    bg: "#dfe8d8", text: "#405d3c",
+    border: "#a5b99a", photoBg: "#c8d7bf",
+    subtitle: "SOMEWHERE IN NATURE",
+    footer: "stay wild 🌿"
+  },
+  butter: {
+    name: "Butter", emoji: "☀️",
+    bg: "#f7edc9", text: "#80642a",
+    border: "#dfca85", photoBg: "#ecdfb4",
+    subtitle: "A LITTLE SUNSHINE",
+    footer: "butter days ☀"
+  },
+  midnight: {
+    name: "Midnight", emoji: "🌙",
+    bg: "#202433", text: "#e5d9ff",
+    border: "#626c91", photoBg: "#30384d",
+    subtitle: "UNDER THE MOONLIGHT",
+    footer: "midnight memories"
+  },
+  strawberry: {
+    name: "Strawberry Milk", emoji: "🍓",
+    bg: "#f8dce5", text: "#a34c69",
+    border: "#e4a6bb", photoBg: "#edc6d4",
+    subtitle: "SWEET LITTLE THINGS",
+    footer: "strawberry kisses 🍓"
+  },
+  newspaper: {
+    name: "Newspaper", emoji: "📰",
+    bg: "#eeeae0", text: "#282722",
+    border: "#999589", photoBg: "#d6d2c8",
+    subtitle: "THE DAILY MEMORIES",
+    footer: "SPECIAL EDITION · CELIN"
+  }
+};
+
+const filters = {
+  original: "none",
+  vintage: "sepia(35%) contrast(1.05) saturate(.85)",
+  bw: "grayscale(100%) contrast(1.1)",
+  dream: "brightness(1.08) contrast(.9) saturate(.85)",
+  warm: "sepia(20%) saturate(1.15) brightness(1.03)",
+  cool: "saturate(.85) brightness(1.04) hue-rotate(8deg)"
+};
+
+/* THEME BUTTONS */
+
+function createThemeButtons() {
+  themeGrid.innerHTML = "";
+
+  Object.entries(themes).forEach(([key, theme]) => {
+    const button = document.createElement("button");
+
+    button.className = "theme-option";
+    button.dataset.theme = key;
+
+    button.innerHTML = `
+      <strong>${theme.emoji} ${theme.name}</strong>
+      <small>Choose this design</small>
+    `;
+
+    button.addEventListener("click", () => {
+      if (!busy) selectTheme(key);
+    });
+
+    themeGrid.appendChild(button);
+  });
+}
+
+function selectTheme(key) {
+  selectedTheme = key;
+
+  document.querySelectorAll(".theme-option").forEach(button => {
+    button.classList.toggle(
+      "selected",
+      button.dataset.theme === key
+    );
+  });
+
+  updatePreview();
+}
+
+/* UPDATE PHOTO STRIP */
+
+function updatePreview() {
+  const theme = themes[selectedTheme];
+
+  strip.style.setProperty("--strip-bg", theme.bg);
+  strip.style.setProperty("--strip-text", theme.text);
+  strip.style.setProperty("--strip-border", theme.border);
+  strip.style.setProperty("--photo-placeholder", theme.photoBg);
+  strip.style.setProperty("--photo-border", "2px solid " + theme.border);
+
+  stripHeader.textContent = theme.name.toUpperCase();
+  stripSubtitle.textContent = theme.subtitle;
+
+  stripFooter.textContent =
+    customText.value.trim() || theme.footer;
+
+  stripDate.textContent = new Date().toLocaleDateString("id-ID", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
+  });
+
+  renderPhotoFrames();
+}
+
+function renderPhotoFrames() {
+  const total = Number(photoCount.value);
+
+  photoFrames.innerHTML = "";
+  photoFrames.style.display = "flex";
+  photoFrames.style.flexDirection = "column";
+  photoFrames.style.gap = "9px";
+
+  for (let i = 0; i < total; i++) {
+    const frame = document.createElement("div");
+    frame.className = "photo-frame";
+
+    if (photos[i]) {
+      const img = document.createElement("img");
+
+      img.src = photos[i];
+      img.alt = "Photobooth photo " + (i + 1);
+      img.style.filter = "none";
+
+      frame.appendChild(img);
+    } else {
+      const empty = document.createElement("div");
+      empty.className = "photo-placeholder";
+
+      empty.innerHTML = `
+        <b>✦</b>
+        <span>PHOTO ${i + 1}</span>
+      `;
+
+      frame.appendChild(empty);
+    }
+
+    if (selectedSticker && photos[i]) {
+      const sticker = document.createElement("div");
+
+      sticker.className = "photo-sticker";
+      sticker.textContent = selectedSticker;
+
+      frame.appendChild(sticker);
+    }
+
+    photoFrames.appendChild(frame);
+  }
+}
+
+/* RANDOM THEME */
+
+$("randomBtn").addEventListener("click", () => {
+  if (busy) return;
+
+  const keys = Object.keys(themes);
+  const choices = keys.filter(key => key !== selectedTheme);
+
+  const random = choices[
+    Math.floor(Math.random() * choices.length)
+  ];
+
+  selectTheme(random);
+});
+
+/* FILTER */
+
+filterSelect.addEventListener("change", () => {
+  selectedFilter = filterSelect.value;
+
+  video.style.filter = filters[selectedFilter];
+});
+
+/* CUSTOM TEXT */
+
+customText.addEventListener("input", updatePreview);
+
+/* PHOTO COUNT */
+
+photoCount.addEventListener("change", () => {
+  if (busy) return;
+
+  photos = [];
+  downloadBtn.disabled = true;
+
+  updatePreview();
+
+  statusText.textContent =
+    "Photo count updated. Ready for a new session!";
+});
+
+/* STICKER */
+
+document.querySelectorAll(".sticker-option").forEach(button => {
+  button.addEventListener("click", () => {
+    if (busy) return;
+
+    document.querySelectorAll(".sticker-option").forEach(item => {
+      item.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+
+    selectedSticker = button.dataset.sticker;
+
+    updatePreview();
+  });
+});
+
+/* START CAMERA */
+
+startBtn.addEventListener("click", async () => {
+  if (stream) return;
+
+  try {
+    statusText.textContent = "Opening your camera...";
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+      throw new Error("Gunakan localhost atau HTTPS.");
+    }
+
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: "user",
+        width: { ideal: 1280 },
+        height: { ideal: 720 }
+      },
+      audio: false
+    });
+
+    video.srcObject = stream;
+    video.style.filter = filters[selectedFilter];
+
+    await video.play();
+
+    placeholder.classList.add("hidden");
+
+    liveLabel.textContent = "LIVE";
+    liveLabel.classList.add("on");
+
+    captureBtn.disabled = false;
+
+    statusText.textContent =
+      "Camera ready! Let's make memories ♡";
+
+  } catch(error) {
+    console.error(error);
+
+    if (stream) {
+      stream.getTracks().forEach(track => track.stop());
+      stream = null;
+    }
+
+    statusText.textContent = "Camera error: " + error.message;
+
+    alert(
+      "Kamera tidak bisa dibuka. Izinkan akses kamera dan gunakan Live Server."
+    );
+  }
+});
+
+/* STOP CAMERA */
+
+stopBtn.addEventListener("click", () => {
+  if (busy) return;
+  stopCamera();
+});
+
+function stopCamera() {
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+    stream = null;
+  }
+
+  video.srcObject = null;
+  video.style.filter = "none";
+
+  placeholder.classList.remove("hidden");
+
+  liveLabel.textContent = "OFFLINE";
+  liveLabel.classList.remove("on");
+
+  captureBtn.disabled = true;
+
+  statusText.textContent =
+    "Camera is off. See you again! ♡";
+}
+
+/* WAIT */
+
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+/* COUNTDOWN */
+
+async function startCountdown() {
+  for (let i = 3; i >= 1; i--) {
+    countdown.textContent = i;
+    countdown.classList.add("show");
+
+    await wait(1000);
+  }
+
+  countdown.textContent = "✦";
+
+  await wait(250);
+
+  countdown.classList.remove("show");
+}
+
+/* FLASH */
+
+async function flashEffect() {
+  flash.classList.remove("active");
+
+  void flash.offsetWidth;
+
+  flash.classList.add("active");
+
+  await wait(350);
+
+  flash.classList.remove("active");
+}
+
+/* CAPTURE PHOTO */
+
+function capturePhoto() {
+  const width = video.videoWidth;
+  const height = video.videoHeight;
+
+  if (!width || !height) {
+    throw new Error("Kamera belum siap. Coba lagi.");
+  }
+
+  captureCanvas.width = width;
+  captureCanvas.height = height;
+
+  captureCtx.save();
+
+  captureCtx.translate(width, 0);
+  captureCtx.scale(-1, 1);
+
+  captureCtx.filter = filters[selectedFilter];
+
+  captureCtx.drawImage(
+    video,
+    0,
+    0,
+    width,
+    height
+  );
+
+  captureCtx.restore();
+
+  captureCtx.filter = "none";
+
+  return captureCanvas.toDataURL("image/png");
+}
+
+/* TAKE PHOTOS */
+
+captureBtn.addEventListener("click", async () => {
+  if (!stream || busy) return;
+
+  busy = true;
+
+  captureBtn.disabled = true;
+  startBtn.disabled = true;
+  stopBtn.disabled = true;
+
+  photos = [];
+  downloadBtn.disabled = true;
+
+  const total = Number(photoCount.value);
+
+  try {
+    for (let i = 0; i < total; i++) {
+      statusText.textContent =
+        "Get ready... Photo " + (i + 1) + " of " + total;
+
+      await startCountdown();
+
+      await flashEffect();
+
+      photos.push(capturePhoto());
+
+      renderPhotoFrames();
+
+      statusText.textContent =
+        "Photo " + (i + 1) + " captured! ♡";
+
+      await wait(650);
+    }
+
+    downloadBtn.disabled = false;
+
+    statusText.textContent =
+      "Your photo strip is ready! Download your memories ♡";
+
+    strip.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  } catch(error) {
+    console.error(error);
+
+    statusText.textContent = error.message;
+
+    alert(error.message);
+
+  } finally {
+    busy = false;
+
+    captureBtn.disabled = !stream;
+    startBtn.disabled = false;
+    stopBtn.disabled = false;
+  }
+});
+
+/* DOWNLOAD PHOTO STRIP */
+
+async function downloadStrip() {
+  if (!photos.length) return;
+
+  const theme = themes[selectedTheme];
+
+  const width = 720;
+  const photoWidth = 660;
+  const photoHeight = 495;
+
+  const padding = 30;
+  const gap = 22;
+  const headerHeight = 105;
+  const footerHeight = 115;
+
+  const total = photos.length;
+
+  downloadBtn.disabled = true;
+  downloadBtn.textContent = "PREPARING YOUR STRIP...";
+
+  try {
+    const height =
+      padding * 2 +
+      headerHeight +
+      total * photoHeight +
+      (total - 1) * gap +
+      footerHeight;
+
+    downloadCanvas.width = width;
+    downloadCanvas.height = height;
+
+    downloadCtx.fillStyle = theme.bg;
+
+    downloadCtx.fillRect(
+      0,
+      0,
+      width,
+      height
+    );
+
+    downloadCtx.fillStyle = theme.text;
+    downloadCtx.textAlign = "center";
+    downloadCtx.textBaseline = "middle";
+
+    downloadCtx.font = "bold 43px Georgia";
+
+    downloadCtx.fillText(
+      theme.name.toUpperCase(),
+      width / 2,
+      padding + 27
+    );
+
+    downloadCtx.font = "15px sans-serif";
+
+    downloadCtx.fillText(
+      theme.subtitle,
+      width / 2,
+      padding + 72
+    );
+
+    for (let i = 0; i < total; i++) {
+      const img = new Image();
+
+      img.src = photos[i];
+
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = () => reject(
+          new Error("Salah satu foto gagal dimuat.")
+        );
+      });
+
+      const x = (width - photoWidth) / 2;
+
+      const y =
+        padding +
+        headerHeight +
+        i * (photoHeight + gap);
+
+      downloadCtx.fillStyle = theme.border;
+
+      downloadCtx.fillRect(
+        x - 4,
+        y - 4,
+        photoWidth + 8,
+        photoHeight + 8
+      );
+
+      /* FOTO TETAP PROPORSIONAL */
+
+      const scale = Math.max(
+        photoWidth / img.naturalWidth,
+        photoHeight / img.naturalHeight
+      );
+
+      const drawWidth = img.naturalWidth * scale;
+      const drawHeight = img.naturalHeight * scale;
+
+      const drawX =
+        x + (photoWidth - drawWidth) / 2;
+
+      const drawY =
+        y + (photoHeight - drawHeight) / 2;
+
+      downloadCtx.save();
+
+      downloadCtx.beginPath();
+
+      downloadCtx.rect(
+        x,
+        y,
+        photoWidth,
+        photoHeight
+      );
+
+      downloadCtx.clip();
+
+      downloadCtx.drawImage(
+        img,
+        drawX,
+        drawY,
+        drawWidth,
+        drawHeight
+      );
+
+      /* STICKER */
+
+      if (selectedSticker) {
+        downloadCtx.font = "bold 75px sans-serif";
+        downloadCtx.textAlign = "right";
+        downloadCtx.textBaseline = "bottom";
+
+        downloadCtx.fillStyle = "#ffffff";
+        downloadCtx.shadowColor = "#00000088";
+        downloadCtx.shadowBlur = 8;
+
+        downloadCtx.fillText(
+          selectedSticker,
+          x + photoWidth - 22,
+          y + photoHeight - 18
+        );
+      }
+
+      downloadCtx.restore();
+    }
+
+    /* FOOTER */
+
+    const footerY =
+      padding +
+      headerHeight +
+      total * photoHeight +
+      (total - 1) * gap + 43;
+
+    downloadCtx.fillStyle = theme.text;
+    downloadCtx.textAlign = "center";
+    downloadCtx.textBaseline = "middle";
+
+    downloadCtx.font = "bold 27px Georgia";
+
+    downloadCtx.fillText(
+      customText.value.trim() || theme.footer,
+      width / 2,
+      footerY,
+      width - 60
+    );
+
+    downloadCtx.font = "14px sans-serif";
+
+    downloadCtx.fillText(
+      "CELIN PHOTOBOOTH  ·  " +
+      new Date().toLocaleDateString("id-ID"),
+      width / 2,
+      footerY + 35
+    );
+
+    /* SAVE PNG */
+
+    const blob = await new Promise((resolve, reject) => {
+      downloadCanvas.toBlob(result => {
+        if (result) resolve(result);
+        else reject(new Error("Gagal membuat file PNG."));
+      }, "image/png");
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Celin-Photobooth.png";
+
+    document.body.appendChild(link);
+
+    link.click();
+    link.remove();
+
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 1500);
+
+    statusText.textContent =
+      "Photo strip berhasil diunduh! ♡";
+
+  } catch(error) {
+    console.error(error);
+
+    statusText.textContent =
+      error.message || "Gagal membuat photo strip.";
+
+    alert(error.message || "Gagal membuat photo strip.");
+
+  } finally {
+    downloadBtn.disabled = photos.length === 0;
+    downloadBtn.textContent = "DOWNLOAD PHOTO STRIP ↓";
+  }
+}
+
+downloadBtn.addEventListener("click", downloadStrip);
+
+/* RETAKE */
+
+retakeBtn.addEventListener("click", () => {
+  if (busy) return;
+
+  photos = [];
+
+  downloadBtn.disabled = true;
+
+  updatePreview();
+
+  statusText.textContent =
+    "Ready for another photo session! ♡";
+
+  captureBtn.disabled = !stream;
+});
+
+/* CLOSE CAMERA WHEN LEAVING */
+
+window.addEventListener("beforeunload", () => {
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+  }
+});
+
+/* INITIALIZE */
+
+createThemeButtons();
+selectTheme("coquette");
+updatePreview();
+
+</script>
+
+</body>
+</html>
